@@ -1,13 +1,13 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import { usePage } from '@inertiajs/vue3'
+import { usePage, useHttp } from '@inertiajs/vue3'
 import { useI18n } from 'vue-i18n'
-import axios from 'axios'
 import ReleaseCard from './ReleaseCard.vue'
 
 const { t } = useI18n({ useScope: 'global' })
 
 const page = usePage()
+const http = useHttp({})
 
 const open = ref(false)
 const mode = ref('drawer') // 'drawer' | 'spotlight'
@@ -42,7 +42,7 @@ function acknowledge() {
   ackSent.value = true
   acknowledged.value = true
   try {
-    axios.post(route('acknowledge.changelog')).catch(() => {})
+    http.post(route('acknowledge.changelog')).catch(() => {})
   } catch (error) {
     // Route helper unavailable — ignore; badge stays hidden for this session.
   }
