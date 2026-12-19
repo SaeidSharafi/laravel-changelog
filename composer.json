@@ -58,6 +58,5 @@
                 "Changelog": "SaeidSharafi\\Changelog\\ChangelogFacade"
             }
         }
-    },
-    "version": "2.0.0"
+    }
 }
